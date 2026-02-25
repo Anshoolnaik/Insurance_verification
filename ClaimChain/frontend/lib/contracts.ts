@@ -1,0 +1,516 @@
+// Contract addresses - update after deployment
+export const CONTRACT_ADDRESSES = {
+  mockUSDC: process.env.NEXT_PUBLIC_CONTRACT_MOCK_USDC as `0x${string}`,
+  policyRegistry: process.env.NEXT_PUBLIC_CONTRACT_POLICY_REGISTRY as `0x${string}`,
+  claimProcessor: process.env.NEXT_PUBLIC_CONTRACT_CLAIM_PROCESSOR as `0x${string}`,
+  payoutManager: process.env.NEXT_PUBLIC_CONTRACT_PAYOUT_MANAGER as `0x${string}`,
+};
+
+// MockUSDC ABI
+export const MOCK_USDC_ABI = [
+  {
+    inputs: [],
+    stateMutability: "nonpayable",
+    type: "constructor",
+  },
+  {
+    inputs: [
+      { internalType: "address", name: "spender", type: "address" },
+      { internalType: "uint256", name: "allowance", type: "uint256" },
+      { internalType: "uint256", name: "needed", type: "uint256" },
+    ],
+    name: "ERC20InsufficientAllowance",
+    type: "error",
+  },
+  {
+    inputs: [
+      { internalType: "address", name: "sender", type: "address" },
+      { internalType: "uint256", name: "balance", type: "uint256" },
+      { internalType: "uint256", name: "needed", type: "uint256" },
+    ],
+    name: "ERC20InsufficientBalance",
+    type: "error",
+  },
+  {
+    inputs: [{ internalType: "address", name: "approver", type: "address" }],
+    name: "ERC20InvalidApprover",
+    type: "error",
+  },
+  {
+    inputs: [{ internalType: "address", name: "receiver", type: "address" }],
+    name: "ERC20InvalidReceiver",
+    type: "error",
+  },
+  {
+    inputs: [{ internalType: "address", name: "sender", type: "address" }],
+    name: "ERC20InvalidSender",
+    type: "error",
+  },
+  {
+    inputs: [{ internalType: "address", name: "spender", type: "address" }],
+    name: "ERC20InvalidSpender",
+    type: "error",
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: true, internalType: "address", name: "owner", type: "address" },
+      { indexed: true, internalType: "address", name: "spender", type: "address" },
+      { indexed: false, internalType: "uint256", name: "value", type: "uint256" },
+    ],
+    name: "Approval",
+    type: "event",
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: true, internalType: "address", name: "from", type: "address" },
+      { indexed: true, internalType: "address", name: "to", type: "address" },
+      { indexed: false, internalType: "uint256", name: "value", type: "uint256" },
+    ],
+    name: "Transfer",
+    type: "event",
+  },
+  {
+    inputs: [
+      { internalType: "address", name: "owner", type: "address" },
+      { internalType: "address", name: "spender", type: "address" },
+    ],
+    name: "allowance",
+    outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [
+      { internalType: "address", name: "spender", type: "address" },
+      { internalType: "uint256", name: "value", type: "uint256" },
+    ],
+    name: "approve",
+    outputs: [{ internalType: "bool", name: "", type: "bool" }],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "address", name: "account", type: "address" }],
+    name: "balanceOf",
+    outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "decimals",
+    outputs: [{ internalType: "uint8", name: "", type: "uint8" }],
+    stateMutability: "pure",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "faucet",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [
+      { internalType: "address", name: "to", type: "address" },
+      { internalType: "uint256", name: "amount", type: "uint256" },
+    ],
+    name: "mint",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "name",
+    outputs: [{ internalType: "string", name: "", type: "string" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "symbol",
+    outputs: [{ internalType: "string", name: "", type: "string" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "totalSupply",
+    outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [
+      { internalType: "address", name: "to", type: "address" },
+      { internalType: "uint256", name: "value", type: "uint256" },
+    ],
+    name: "transfer",
+    outputs: [{ internalType: "bool", name: "", type: "bool" }],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [
+      { internalType: "address", name: "from", type: "address" },
+      { internalType: "address", name: "to", type: "address" },
+      { internalType: "uint256", name: "value", type: "uint256" },
+    ],
+    name: "transferFrom",
+    outputs: [{ internalType: "bool", name: "", type: "bool" }],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+] as const;
+
+// PolicyRegistry ABI (simplified for frontend)
+export const POLICY_REGISTRY_ABI = [
+  {
+    inputs: [
+      { internalType: "string", name: "patientId", type: "string" },
+      { internalType: "string", name: "name", type: "string" },
+    ],
+    name: "registerPatient",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "address", name: "patientAddress", type: "address" }],
+    name: "getPatient",
+    outputs: [
+      {
+        components: [
+          { internalType: "address", name: "walletAddress", type: "address" },
+          { internalType: "string", name: "patientId", type: "string" },
+          { internalType: "string", name: "name", type: "string" },
+          { internalType: "bool", name: "isRegistered", type: "bool" },
+          { internalType: "uint256[]", name: "policyIds", type: "uint256[]" },
+        ],
+        internalType: "struct PolicyRegistry.Patient",
+        name: "",
+        type: "tuple",
+      },
+    ],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "address", name: "patient", type: "address" }],
+    name: "isPatientRegistered",
+    outputs: [{ internalType: "bool", name: "", type: "bool" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "uint256", name: "policyId", type: "uint256" }],
+    name: "getPolicy",
+    outputs: [
+      {
+        components: [
+          { internalType: "uint256", name: "policyId", type: "uint256" },
+          { internalType: "address", name: "patient", type: "address" },
+          { internalType: "address", name: "insurer", type: "address" },
+          { internalType: "string", name: "policyNumber", type: "string" },
+          { internalType: "enum PolicyRegistry.CoverageType", name: "coverageType", type: "uint8" },
+          { internalType: "uint256", name: "maxCoverage", type: "uint256" },
+          { internalType: "uint256", name: "usedCoverage", type: "uint256" },
+          { internalType: "uint256", name: "deductible", type: "uint256" },
+          { internalType: "uint256", name: "copayPercentage", type: "uint256" },
+          { internalType: "uint256", name: "startDate", type: "uint256" },
+          { internalType: "uint256", name: "endDate", type: "uint256" },
+          { internalType: "enum PolicyRegistry.PolicyStatus", name: "status", type: "uint8" },
+          { internalType: "string[]", name: "coveredProcedures", type: "string[]" },
+        ],
+        internalType: "struct PolicyRegistry.Policy",
+        name: "",
+        type: "tuple",
+      },
+    ],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "address", name: "patientAddress", type: "address" }],
+    name: "getPatientPolicies",
+    outputs: [{ internalType: "uint256[]", name: "", type: "uint256[]" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "uint256", name: "policyId", type: "uint256" }],
+    name: "isPolicyValid",
+    outputs: [{ internalType: "bool", name: "", type: "bool" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "uint256", name: "policyId", type: "uint256" }],
+    name: "getRemainingCoverage",
+    outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "getTotalPolicies",
+    outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [
+      { internalType: "address", name: "patient", type: "address" },
+      { internalType: "string", name: "policyNumber", type: "string" },
+      { internalType: "enum PolicyRegistry.CoverageType", name: "coverageType", type: "uint8" },
+      { internalType: "uint256", name: "maxCoverage", type: "uint256" },
+      { internalType: "uint256", name: "deductible", type: "uint256" },
+      { internalType: "uint256", name: "copayPercentage", type: "uint256" },
+      { internalType: "uint256", name: "durationDays", type: "uint256" },
+      { internalType: "string[]", name: "coveredProcedures", type: "string[]" },
+    ],
+    name: "createPolicy",
+    outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "address", name: "insurer", type: "address" }],
+    name: "getInsurerPolicies",
+    outputs: [{ internalType: "uint256[]", name: "", type: "uint256[]" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "address", name: "hospital", type: "address" }],
+    name: "addHospital",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "address", name: "insurer", type: "address" }],
+    name: "addInsurer",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+] as const;
+
+// ClaimProcessor ABI
+export const CLAIM_PROCESSOR_ABI = [
+  {
+    inputs: [
+      { internalType: "uint256", name: "policyId", type: "uint256" },
+      { internalType: "string", name: "procedureCode", type: "string" },
+      { internalType: "string", name: "description", type: "string" },
+      { internalType: "uint256", name: "claimAmount", type: "uint256" },
+      { internalType: "string", name: "documentHash", type: "string" },
+      { internalType: "bool", name: "isEmergency", type: "bool" },
+    ],
+    name: "submitClaim",
+    outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "uint256", name: "claimId", type: "uint256" }],
+    name: "getClaim",
+    outputs: [
+      {
+        components: [
+          { internalType: "uint256", name: "claimId", type: "uint256" },
+          { internalType: "uint256", name: "policyId", type: "uint256" },
+          { internalType: "address", name: "patient", type: "address" },
+          { internalType: "address", name: "hospital", type: "address" },
+          { internalType: "string", name: "procedureCode", type: "string" },
+          { internalType: "string", name: "description", type: "string" },
+          { internalType: "uint256", name: "claimAmount", type: "uint256" },
+          { internalType: "uint256", name: "approvedAmount", type: "uint256" },
+          { internalType: "uint256", name: "submissionDate", type: "uint256" },
+          { internalType: "uint256", name: "processedDate", type: "uint256" },
+          { internalType: "enum ClaimProcessor.ClaimStatus", name: "status", type: "uint8" },
+          { internalType: "enum ClaimProcessor.RejectionReason", name: "rejectionReason", type: "uint8" },
+          { internalType: "string", name: "rejectionNote", type: "string" },
+          { internalType: "string", name: "documentHash", type: "string" },
+          { internalType: "bool", name: "isEmergency", type: "bool" },
+        ],
+        internalType: "struct ClaimProcessor.Claim",
+        name: "",
+        type: "tuple",
+      },
+    ],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "address", name: "patient", type: "address" }],
+    name: "getPatientClaims",
+    outputs: [{ internalType: "uint256[]", name: "", type: "uint256[]" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "address", name: "hospital", type: "address" }],
+    name: "getHospitalClaims",
+    outputs: [{ internalType: "uint256[]", name: "", type: "uint256[]" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "getStats",
+    outputs: [
+      {
+        components: [
+          { internalType: "uint256", name: "totalClaims", type: "uint256" },
+          { internalType: "uint256", name: "approvedClaims", type: "uint256" },
+          { internalType: "uint256", name: "rejectedClaims", type: "uint256" },
+          { internalType: "uint256", name: "pendingClaims", type: "uint256" },
+          { internalType: "uint256", name: "totalAmountClaimed", type: "uint256" },
+          { internalType: "uint256", name: "totalAmountPaid", type: "uint256" },
+        ],
+        internalType: "struct ClaimProcessor.ClaimStats",
+        name: "",
+        type: "tuple",
+      },
+    ],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "getTotalClaims",
+    outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [
+      { internalType: "uint256", name: "claimId", type: "uint256" },
+      { internalType: "uint256", name: "approvedAmount", type: "uint256" },
+    ],
+    name: "approveClaim",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [
+      { internalType: "uint256", name: "claimId", type: "uint256" },
+      { internalType: "enum ClaimProcessor.RejectionReason", name: "reason", type: "uint8" },
+      { internalType: "string", name: "note", type: "string" },
+    ],
+    name: "rejectClaim",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "uint256", name: "claimId", type: "uint256" }],
+    name: "processPayout",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [
+      { internalType: "uint256", name: "claimId", type: "uint256" },
+      { internalType: "string", name: "reason", type: "string" },
+    ],
+    name: "disputeClaim",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "uint256", name: "claimId", type: "uint256" }],
+    name: "markUnderReview",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "address", name: "hospital", type: "address" }],
+    name: "addHospital",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "address", name: "auditor", type: "address" }],
+    name: "addAuditor",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+] as const;
+
+// PayoutManager ABI
+export const PAYOUT_MANAGER_ABI = [
+  {
+    inputs: [],
+    name: "getBalance",
+    outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "getTreasuryStats",
+    outputs: [
+      {
+        components: [
+          { internalType: "uint256", name: "totalDeposited", type: "uint256" },
+          { internalType: "uint256", name: "totalPaidOut", type: "uint256" },
+          { internalType: "uint256", name: "totalRefunded", type: "uint256" },
+          { internalType: "uint256", name: "payoutCount", type: "uint256" },
+        ],
+        internalType: "struct PayoutManager.TreasuryStats",
+        name: "",
+        type: "tuple",
+      },
+    ],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "uint256", name: "amount", type: "uint256" }],
+    name: "deposit",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "uint256", name: "payoutId", type: "uint256" }],
+    name: "getPayout",
+    outputs: [
+      {
+        components: [
+          { internalType: "uint256", name: "payoutId", type: "uint256" },
+          { internalType: "uint256", name: "claimId", type: "uint256" },
+          { internalType: "address", name: "recipient", type: "address" },
+          { internalType: "uint256", name: "amount", type: "uint256" },
+          { internalType: "uint256", name: "timestamp", type: "uint256" },
+          { internalType: "enum PayoutManager.PayoutStatus", name: "status", type: "uint8" },
+          { internalType: "string", name: "transactionNote", type: "string" },
+        ],
+        internalType: "struct PayoutManager.Payout",
+        name: "",
+        type: "tuple",
+      },
+    ],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "address", name: "recipient", type: "address" }],
+    name: "getRecipientPayouts",
+    outputs: [{ internalType: "uint256[]", name: "", type: "uint256[]" }],
+    stateMutability: "view",
+    type: "function",
+  },
+] as const;
